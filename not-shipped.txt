@@ -1,0 +1,8 @@
+test/**
+tools/**
+check.sh
+package.sh
+not-shipped.txt
+README.md
+PUBLISH
+web-ext-artifacts/**

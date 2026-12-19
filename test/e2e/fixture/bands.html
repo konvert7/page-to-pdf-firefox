@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands: fixture / page</title>
+<style>
+  html, body { margin: 0; }
+  .band { height: 500px; }
+  .fixed { position: fixed; top: 0; left: 0; right: 0; height: 40px; background: #000; }
+  a { position: absolute; left: 100px; width: 200px; height: 30px; background: #fff; }
+</style>
+</head>
+<body>
+<div class="fixed"></div>
+<div class="band" style="background:#e00000"></div>
+<div class="band" style="background:#00a000"></div>
+<div class="band" style="background:#0000e0"></div>
+<div class="band" style="background:#e0e000"></div>
+<div class="band" style="background:#00e0e0"></div>
+<div class="band" style="background:#e000e0"></div>
+<a href="https://example.com/first" style="top:700px">first</a>
+<a href="https://example.com/second?x=(1)" style="top:2700px">second</a>
+<a href="mailto:nobody@example.com" style="top:1200px">not a web link</a>
+</body>
+</html>

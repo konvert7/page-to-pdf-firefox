@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inner scroll fixture, page shifts its elements</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  .bar { height: 50px; background: #000; }
+  .pane { height: calc(100vh - 50px); overflow-y: auto; position: relative; }
+  a { position: absolute; left: 100px; top: 1700px; width: 200px; height: 30px; background: #fff; }
+  .band { height: 500px; }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="pane">
+<a href="https://example.com/inside">inside</a>
+<div class="band" style="background:#e00000"></div>
+<div class="band" style="background:#00a000"></div>
+<div class="band" style="background:#0000e0"></div>
+<div class="band" style="background:#e0e000"></div>
+<div class="band" style="background:#00e0e0"></div>
+<div class="band" style="background:#e000e0"></div>
+</div>
+<script>
+  // Like a documentation site that marks the section in view: elements come and go ahead of the pane while it scrolls.
+  const pane = document.querySelector(".pane");
+  function markersWanted() { return (Math.floor(pane.scrollTop / 600) % 3) * 2; }
+  pane.addEventListener("scroll", () => {
+    if (pane.scrollTop >= 600) document.title = "Section " + Math.floor(pane.scrollTop / 600);
+    document.querySelectorAll(".marker").forEach((marker) => marker.remove());
+    for (let count = markersWanted(); count > 0; count--) {
+      const marker = document.createElement("span");
+      marker.className = "marker";
+      document.body.prepend(marker);
+    }
+  });
+  pane.scrollTop = 300;
+</script>
+</body>
+</html>
