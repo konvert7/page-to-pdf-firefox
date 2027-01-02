@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Text fixture</title>
+<style>
+  html { scroll-behavior: smooth; }
+  header { position: sticky; top: 0; width: 1000px; height: 20px; background: #000; }
+  body { margin: 0; width: 1000px; height: 2400px; background: #fff; color: #000; font: 20px/30px sans-serif; position: relative; }
+  p, div, span.reader { position: absolute; left: 100px; margin: 0; }
+  .reader { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .window { top: 400px; width: 150px; overflow: hidden; white-space: nowrap; }
+  .narrow { top: 500px; width: 120px; overflow-wrap: anywhere; }
+</style>
+<header></header>
+<p id="plain" style="top: 100px">alpha bravo charlie</p>
+<p style="top: 200px">Ελληνικά 日本語のテキスト smile😀face</p>
+<p style="top: 300px; display: none">hiddennone</p>
+<p style="top: 300px; visibility: hidden">hiddenvisibility</p>
+<p style="top: 300px; opacity: 0">hiddenopacity</p>
+<span class="reader">hiddenreader</span>
+<div class="window">inside <span style="display: inline-block; width: 400px"></span> outsidewindow</div>
+<p class="narrow">wrappedwordthatbreaksacrosslines</p>
+<p style="top: 800px" dir="rtl">שלום עולם</p>
+<p style="top: 900px">mixed עברית words</p>
+<p style="top: 1000px; color: #fff">whiteonwhite</p>
+<p style="top: 1100px" dir="rtl">שָׁלוֹם עִבְרִי</p>
+<p style="top: 1200px; word-spacing: 40px" dir="rtl">רחוק מאוד כאן</p>
+<p style="top: 2000px">zulu</p>
+<div id="open-host" style="top: 600px"><b>slottedword</b></div>
+<div id="closed-host" style="top: 700px"></div>
+<div id="straddling-host" style="top: 1780px"></div>
+<script>
+  document.getElementById("open-host").attachShadow({ mode: "open" }).innerHTML =
+    "<span>openshadowword</span> <slot></slot> <div style='width:150px;overflow:hidden;white-space:nowrap'>shadowshown <span style='display:inline-block;width:400px'></span> shadowcutoff</div>";
+  document.getElementById("straddling-host").attachShadow({ mode: "open" }).innerHTML =
+    "<span>shadowstraddle</span> <a href='https://example.com/in-a-shadow-tree'>shadowlink</a>";
+  document.getElementById("closed-host").attachShadow({ mode: "closed" }).innerHTML = "<span>closedshadowword</span>";
+</script>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="../icons/icon.svg" alt="" width="28" height="28">
+  <h1>Save Page as PDF</h1>
+</header>
+<form id="settings">
+  <fieldset>
+    <legend>Pages</legend>
+    <label><input type="radio" name="paper" value="continuous"><span><b>One long page</b><small>Exactly as on screen, no page breaks</small></span></label>
+    <label><input type="radio" name="paper" value="a4"><span><b>A4</b><small>For printing; breaks avoid cutting text</small></span></label>
+    <label><input type="radio" name="paper" value="letter"><span><b>US Letter</b><small>For printing; breaks avoid cutting text</small></span></label>
+  </fieldset>
+  <div class="row">
+    <label class="select">Margins
+      <select name="margin">
+        <option value="none">None</option>
+        <option value="small">Small</option>
+        <option value="normal">Normal</option>
+      </select>
+    </label>
+    <label class="select">Quality
+      <select name="sharpness">
+        <option value="balanced">Balanced</option>
+        <option value="sharp">Sharpest</option>
+        <option value="small">Smallest file</option>
+      </select>
+    </label>
+  </div>
+  <label class="check"><input type="checkbox" name="askWhere"> Ask where to save each time</label>
+  <button type="submit" id="save">Save as PDF</button>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+<footer>
+  <span>Made on your device. Nothing is uploaded.</span>
+  <a href="https://promootlabs.com/help/" target="_blank" rel="noopener">Help</a>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
